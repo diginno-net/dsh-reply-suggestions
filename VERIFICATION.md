@@ -1,4 +1,12 @@
-# Verification — 2026-10-31
+# Verification — 2026-11-27 (0.1.22-diginno.1)
+
+Target: installed Mac Desktop DSH `0.2.2-rc.5` (Cordis 4.1.0). Release `0.1.22-diginno.1` merges upstream `0.1.22` (`d98ab84`) and keeps the Diginno terminal finish-error/aborted rejection in `src/engine.mjs`. Peers and `engines.dsh` pin `0.2.2-rc.5`; Cordis `~4.1.0`.
+
+- `npm run build`, then `npm test`: 96 passed, 0 failed.
+- `DSH_TEST_ELECTRON='/Applications/DeepSeek Harness.app/Contents/MacOS/DeepSeek Harness' node --test tests/rc5-profile.test.mjs`: 1 passed against the installed 0.2.2-rc.5 app, without a version exemption.
+- Negative check: with `engines.dsh` set to `0.2.1-rc.5` the same acceptance test failed because the app skipped the bundle as incompatible. A peer-only mismatch is not detected by this isolated profile; the live plugin manager reports it.
+
+# Verification — 2026-10-31 (0.1.17-diginno.1)
 
 Target: installed Mac Desktop DSH `0.2.1-rc.5`. Maintenance plugin release `0.1.17-diginno.1`, based on upstream `0.1.17`. Deployment hostnames, profile configuration, credentials and history are excluded from this repository.
 

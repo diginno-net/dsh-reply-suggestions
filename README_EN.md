@@ -8,13 +8,13 @@ Diginno independently maintains this version based on [jabingu/dsh-reply-suggest
 
 | Item | Version / status |
 | --- | --- |
-| Plugin | `0.1.17-diginno.1` |
-| Supported DSH | **`0.2.1-rc.5`** |
+| Plugin | `0.1.22-diginno.1` |
+| Supported DSH | **`0.2.2-rc.5`** |
 | Runtime verification platform | DSH Desktop on macOS |
 | Node.js for build/test | 22 or later; CI tests Node 22/24 on Windows/Linux |
 | License | [MIT](./LICENSE) |
 
-> Only the DSH version above is supported. Upstream `0.1.17` for rc.2 is not this maintenance build. Do not bypass compatibility checks to install on another DSH version.
+> Only the DSH version above is supported. Upstream `0.1.22` accepts a wide DSH version range; this maintenance build pins only the verified version. Do not bypass compatibility checks to install on another DSH version.
 
 ## Features
 
@@ -45,11 +45,11 @@ npm test
 npm pack --ignore-scripts
 ```
 
-This creates `dsh-reply-suggestions-0.1.17-diginno.1.tgz`. Prebuilt files are committed; the commands verify them before packing. Code on `main` can change, so retain the exact verified `.tgz` for each deployment.
+This creates `dsh-reply-suggestions-0.1.22-diginno.1.tgz`. Prebuilt files are committed; the commands verify them before packing. Code on `main` can change, so retain the exact verified `.tgz` for each deployment.
 
 ### 2. Install in DSH
 
-1. Confirm DSH is **`0.2.1-rc.5`** and has a working model configured.
+1. Confirm DSH is **`0.2.2-rc.5`** and has a working model configured.
 2. Open **Plugins** and check for an existing `dsh-reply-suggestions`. Back up before replacing an old version and follow the [replacement/rollback instructions](./MAINTENANCE.md); do not install a duplicate package name.
 3. Select **Add plugin**, enter the absolute path to the generated `.tgz`, and enable it.
 4. Follow the plugin manager's result. Restart only if required, after active tasks finish.
@@ -117,4 +117,4 @@ Report bugs in [Diginno Issues](https://github.com/diginno-net/dsh-reply-suggest
 
 ## Credits and license
 
-Upstream author: [jabingu](https://github.com/jabingu/dsh-reply-suggestions). Diginno maintains a separate compatibility build based on upstream `0.1.17` at commit `1b6494b0d3de9d81f364a3a70642e352ec60387a`. The [MIT license](./LICENSE) is retained; future DSH versions are not automatically supported.
+Upstream author: [jabingu](https://github.com/jabingu/dsh-reply-suggestions). Diginno maintains a separate compatibility build based on upstream `0.1.22` at commit `d98ab84e6f6bd7b61e61f2fbb013316b78b5f754`. The [MIT license](./LICENSE) is retained; future DSH versions are not automatically supported.

@@ -8,13 +8,13 @@ Diginno tự maintain bản này dựa trên [jabingu/dsh-reply-suggestions](htt
 
 | Hạng mục | Phiên bản / trạng thái |
 | --- | --- |
-| Plugin | `0.1.17-diginno.1` |
-| DSH được hỗ trợ | **`0.2.1-rc.5`** |
+| Plugin | `0.1.22-diginno.1` |
+| DSH được hỗ trợ | **`0.2.2-rc.5`** |
 | Nền tảng kiểm chứng runtime | DSH Desktop trên macOS |
 | Node.js để build/test | 22 trở lên; CI kiểm tra Node 22/24 trên Windows/Linux |
 | Giấy phép | [MIT](./LICENSE) |
 
-> Chỉ hỗ trợ đúng phiên bản DSH ở trên. Bản upstream `0.1.17` dành cho rc.2 không phải bản maintain này. Không bỏ qua kiểm tra tương thích để ép cài trên DSH khác.
+> Chỉ hỗ trợ đúng phiên bản DSH ở trên. Bản upstream `0.1.22` chấp nhận một dải phiên bản DSH rộng; bản maintain này chỉ khoá đúng phiên bản đã kiểm. Không bỏ qua kiểm tra tương thích để ép cài trên DSH khác.
 
 ## Tính năng
 
@@ -45,11 +45,11 @@ npm test
 npm pack --ignore-scripts
 ```
 
-Kết quả là `dsh-reply-suggestions-0.1.17-diginno.1.tgz`. Repo có sẵn bản build; quy trình trên giúp kiểm tra trước khi đóng gói. Mã trên `main` có thể thay đổi, nên giữ nguyên file `.tgz` đã kiểm chứng cho mỗi lần triển khai.
+Kết quả là `dsh-reply-suggestions-0.1.22-diginno.1.tgz`. Repo có sẵn bản build; quy trình trên giúp kiểm tra trước khi đóng gói. Mã trên `main` có thể thay đổi, nên giữ nguyên file `.tgz` đã kiểm chứng cho mỗi lần triển khai.
 
 ### 2. Cài vào DSH
 
-1. Xác nhận DSH là **`0.2.1-rc.5`** và đã cấu hình model dùng được.
+1. Xác nhận DSH là **`0.2.2-rc.5`** và đã cấu hình model dùng được.
 2. Mở **Plugins**, kiểm tra có `dsh-reply-suggestions` hay chưa. Nếu thay bản cũ, sao lưu trước và làm theo [hướng dẫn thay thế/rollback](./MAINTENANCE.md); không cài trùng tên.
 3. Chọn **Add plugin**, nhập đường dẫn tuyệt đối tới file `.tgz` vừa tạo và bật plugin.
 4. Làm theo kết quả plugin manager. Chỉ restart khi được yêu cầu, sau khi tác vụ đang chạy đã kết thúc.
@@ -117,4 +117,4 @@ Báo lỗi tại [Issues của Diginno](https://github.com/diginno-net/dsh-reply
 
 ## Ghi nhận và giấy phép
 
-Tác giả upstream: [jabingu](https://github.com/jabingu/dsh-reply-suggestions). Diginno maintain bản tương thích riêng, dựa trên upstream `0.1.17` tại commit `1b6494b0d3de9d81f364a3a70642e352ec60387a`. Giữ giấy phép [MIT](./LICENSE); không cam kết tự động hỗ trợ các bản DSH tương lai.
+Tác giả upstream: [jabingu](https://github.com/jabingu/dsh-reply-suggestions). Diginno maintain bản tương thích riêng, dựa trên upstream `0.1.22` tại commit `d98ab84e6f6bd7b61e61f2fbb013316b78b5f754`. Giữ giấy phép [MIT](./LICENSE); không cam kết tự động hỗ trợ các bản DSH tương lai.

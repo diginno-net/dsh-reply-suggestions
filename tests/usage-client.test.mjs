@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises';
 import { summarizeUsage } from '../src/usage.mjs';
 
 async function mountUsage() {
-  let exported, section, injected, panel, props, tree, cursor = 0, dirty = false, effectQueue = [];
+  let exported, bundleSection, rowSection, panel, props, tree, cursor = 0, dirty = false, effectQueue = [];
   const hooks = [], pending = [], pricePending = [], schedulePending = [], intervals = new Map();
   let timerId = 0;
   function effect(fn, deps) {
@@ -40,12 +40,21 @@ async function mountUsage() {
       } },
     effect: fn => fn(), inject: (_names, fn) => fn(ctx), get: () => ctx.remote.replySuggestions,
     slots: { inject: (_name, fn) => fn(), register(options, component) {
-      if (options.name === 'plugins.detail.section') { section = component; injected = options.inject(); }
+      if (options.name === 'plugins.bundle.config') bundleSection = { options, component };
+      if (options.name === 'plugins.detail.section') rowSection = { options, component };
     } },
   };
   await exported.apply(ctx);
   function select(subject) {
-    const element = section({ subject, ...injected });
+    const detail = rowSection.component({ subject, ...rowSection.options.inject() });
+    if (subject.kind === 'bundle') {
+      assert.equal(detail, null, 'The trailing detail slot must not duplicate the bundle panel');
+      if (bundleSection.options.key !== subject.pkg.name) return null;
+      panel = bundleSection.component;
+      props = { view: 'page', ...bundleSection.options.inject() };
+      return { type: panel, props };
+    }
+    const element = detail;
     if (element) { panel = element.type; props = element.props; }
     return element;
   }
@@ -91,6 +100,8 @@ test('Statistics show one selectable period and lifetime; all four ranges remain
   assert.match(today, /120/); assert.match(today, /Token \+ 未知/);
   assert.match(today, /输入（含缓存）100/); assert.match(today, /未返回用量 1 次/);
   assert.match(today, /估算费用.*（部分）/); assert.match(today, /历史 1 次按 Flash 假设估算/);
+  assert.doesNotMatch(ui.text(ui.find('data-usage-cost', 'today')), /～/);
+  assert.match(today, /历史 1 次按记录时间估算时段/);
   assert.match(today, /未计入费用 1 次/);
   assert.match(ui.text(ui.tree), /不代表实际账单或套餐扣费/);
   assert.equal(ui.find('href', 'https://api-docs.deepseek.com/zh-cn/quick_start/pricing').props.rel, 'noreferrer');
@@ -118,6 +129,36 @@ test('Manual/periodic refresh use the usage RPC and disposal aborts a late respo
   ui.tick(); assert.equal(ui.pending.length, 3);
   ui.unmount(); assert.equal(ui.intervals.size, 0); assert.equal(ui.pending[2].signal.aborted, true);
   ui.pending[2].resolve({ ok: true, value: null }); await settle();
+});
+
+test('The detail page explains the 30-day detail limit and cumulative history; cleanup failures stay visible', async () => {
+  const ui = await mountUsage(); ui.select({ kind: 'bundle', pkg: { name: 'dsh-reply-suggestions' } }); ui.flush();
+  const value = sample(); value.retention = { days: 30, retainedFrom: '2026-09-15', archivedRequests: 1, cleanupPending: true };
+  ui.pending[0].resolve({ ok: true, value }); await settle(); ui.flush();
+  assert.match(ui.text(ui.tree), /逐条明细保留最近 30 天/); assert.match(ui.text(ui.tree), /历史总量不减少/);
+  assert.match(ui.text(ui.tree), /已汇总 1 次/); assert.match(ui.text(ui.tree), /明细清理暂未完成/);
+  assert.match(ui.text(ui.find('data-usage-period', 'all')), /历史总量.*120/); ui.unmount();
+});
+
+test('A stale Host range is never silently displayed as the lower single amount', async () => {
+  const ui = await mountUsage(); ui.select({ kind: 'bundle', pkg: { name: 'dsh-reply-suggestions' } }); ui.flush();
+  const value = sample();
+  for (const period of [...value.periods, value.lifetime]) {
+    delete period.cost.cny; period.cost.maxCny = period.cost.minCny * 2;
+  }
+  ui.pending[0].resolve({ ok: true, value }); await settle(); ui.flush();
+  const cost = ui.text(ui.find('data-usage-cost', 'today'));
+  assert.match(cost, /请重启 DSH/); assert.doesNotMatch(cost, /¥|～/); ui.unmount();
+});
+
+test('Unknown calendar years do not display unknown paid requests as free', async () => {
+  const ui = await mountUsage(); ui.select({ kind: 'bundle', pkg: { name: 'dsh-reply-suggestions' } }); ui.flush();
+  const value = summarizeUsage([{ version: 1, id: 'unknown', at: '2027-01-04T02:00:00Z', status: 'complete',
+    usage: { inputTokens: 100, outputTokens: 20, cacheReadTokens: 0, cacheWriteTokens: 0, totalTokens: 120 } }],
+  { now: new Date('2027-01-04T03:00:00Z'), timeZone: 'UTC' });
+  ui.pending[0].resolve({ ok: true, value }); await settle(); ui.flush();
+  assert.match(ui.text(ui.find('data-usage-cost', 'today')), /暂无可估算记录/);
+  assert.match(ui.text(ui.tree), /节假日日历覆盖 2026 年/); ui.unmount();
 });
 
 test('RPC and persistence failures are shown without invented usage', async () => {

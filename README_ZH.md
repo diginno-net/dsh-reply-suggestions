@@ -8,13 +8,13 @@
 
 | 项目 | 版本 / 状态 |
 | --- | --- |
-| 插件 | `0.1.17-diginno.1` |
-| 支持的 DSH | **`0.2.1-rc.5`** |
+| 插件 | `0.1.22-diginno.1` |
+| 支持的 DSH | **`0.2.2-rc.5`** |
 | 运行时验证平台 | macOS 上的 DSH Desktop |
 | 构建/测试所需 Node.js | 22 或更高；CI 在 Windows/Linux 上测试 Node 22/24 |
 | 许可证 | [MIT](./LICENSE) |
 
-> 仅支持上述 DSH 版本。面向 rc.2 的上游 `0.1.17` 并非此维护版。请勿绕过兼容性检查，强行安装到其他 DSH 版本。
+> 仅支持上述 DSH 版本。上游 `0.1.22` 接受较宽的 DSH 版本范围；此维护版只锁定已验证的版本。请勿绕过兼容性检查，强行安装到其他 DSH 版本。
 
 ## 功能
 
@@ -45,11 +45,11 @@ npm test
 npm pack --ignore-scripts
 ```
 
-生成 `dsh-reply-suggestions-0.1.17-diginno.1.tgz`。仓库已提交构建文件，上述流程会在打包前进行验证。`main` 上的代码可能变化，因此每次部署应保留实际验证过的 `.tgz`。
+生成 `dsh-reply-suggestions-0.1.22-diginno.1.tgz`。仓库已提交构建文件，上述流程会在打包前进行验证。`main` 上的代码可能变化，因此每次部署应保留实际验证过的 `.tgz`。
 
 ### 2. 安装到 DSH
 
-1. 确认 DSH 为 **`0.2.1-rc.5`**，并已配置可用模型。
+1. 确认 DSH 为 **`0.2.2-rc.5`**，并已配置可用模型。
 2. 打开 **插件（Plugins）**，检查是否已有 `dsh-reply-suggestions`。替换旧版前先备份，并遵循[替换/回滚说明](./MAINTENANCE.md)，不要重复安装同名包。
 3. 选择 **添加插件（Add plugin）**，输入生成的 `.tgz` 的绝对路径并启用。
 4. 按插件管理器的结果操作。仅在要求时重启，且应等待运行中的任务结束。
@@ -117,4 +117,4 @@ DSH_TEST_ELECTRON='/Applications/DeepSeek Harness.app/Contents/MacOS/DeepSeek Ha
 
 ## 致谢与许可证
 
-上游作者：[jabingu](https://github.com/jabingu/dsh-reply-suggestions)。Diginno 独立维护兼容版本，基于上游 `0.1.17`，提交 `1b6494b0d3de9d81f364a3a70642e352ec60387a`。保留 [MIT 许可证](./LICENSE)，不承诺自动支持未来 DSH 版本。
+上游作者：[jabingu](https://github.com/jabingu/dsh-reply-suggestions)。Diginno 独立维护兼容版本，基于上游 `0.1.22`，提交 `d98ab84e6f6bd7b61e61f2fbb013316b78b5f754`。保留 [MIT 许可证](./LICENSE)，不承诺自动支持未来 DSH 版本。
