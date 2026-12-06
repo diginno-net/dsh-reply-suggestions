@@ -2,7 +2,7 @@
 
 ## Supported installation
 
-This checkout tracks jabingu/dsh-reply-suggestions upstream 0.1.22 (MIT). The local release is `0.1.22-diginno.1`, pinned to DSH `0.2.2-rc.5`. Other DSH versions require their own compatibility test before changing peers. Do not grant blanket version exemptions.
+This checkout tracks jabingu/dsh-reply-suggestions upstream 0.1.22 (MIT). The local release is `0.1.22-diginno.2`, pinned to DSH `0.2.3-alpha.4` (Cordis `~4.2.0-alpha.3`); `0.1.22-diginno.1` was the `0.2.2-rc.5` build. Other DSH versions require their own compatibility test before changing peers. Do not grant blanket version exemptions.
 
 The maintenance repository is [diginno-net/dsh-reply-suggestions](https://github.com/diginno-net/dsh-reply-suggestions), a public standalone repository retaining the upstream Git history and MIT license. Its canonical branch is `main`. Upstream remains [jabingu/dsh-reply-suggestions](https://github.com/jabingu/dsh-reply-suggestions), based at commit `d98ab84e6f6bd7b61e61f2fbb013316b78b5f754`. Git remotes use `origin` for Diginno and `upstream` for jabingu. Do not push local patches to upstream without approval.
 

@@ -9,7 +9,7 @@ Diginno tự maintain bản này dựa trên [jabingu/dsh-reply-suggestions](htt
 | Hạng mục | Phiên bản / trạng thái |
 | --- | --- |
 | Plugin | `0.1.22-diginno.1` |
-| DSH được hỗ trợ | **`0.2.2-rc.5`** |
+| DSH được hỗ trợ | **`0.2.3-alpha.4`** |
 | Nền tảng kiểm chứng runtime | DSH Desktop trên macOS |
 | Node.js để build/test | 22 trở lên; CI kiểm tra Node 22/24 trên Windows/Linux |
 | Giấy phép | [MIT](./LICENSE) |
@@ -49,7 +49,7 @@ Kết quả là `dsh-reply-suggestions-0.1.22-diginno.1.tgz`. Repo có sẵn b�
 
 ### 2. Cài vào DSH
 
-1. Xác nhận DSH là **`0.2.2-rc.5`** và đã cấu hình model dùng được.
+1. Xác nhận DSH là **`0.2.3-alpha.4`** và đã cấu hình model dùng được.
 2. Mở **Plugins**, kiểm tra có `dsh-reply-suggestions` hay chưa. Nếu thay bản cũ, sao lưu trước và làm theo [hướng dẫn thay thế/rollback](./MAINTENANCE.md); không cài trùng tên.
 3. Chọn **Add plugin**, nhập đường dẫn tuyệt đối tới file `.tgz` vừa tạo và bật plugin.
 4. Làm theo kết quả plugin manager. Chỉ restart khi được yêu cầu, sau khi tác vụ đang chạy đã kết thúc.

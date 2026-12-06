@@ -1,3 +1,10 @@
+Target: installed Mac Desktop DSH `0.2.3-alpha.4` (Cordis 4.2.0-alpha.3). Release `0.1.22-diginno.2` changes only `engines.dsh` and peers (`0.2.3-alpha.4`, Cordis `~4.2.0-alpha.3`) relative to `0.1.22-diginno.1`.
+
+- 2026-12-06 `npm test`: 96 passed.
+- 2026-12-06 `DSH_TEST_ELECTRON='/Applications/DeepSeek Harness.app/Contents/MacOS/DeepSeek Harness' node --test tests/rc5-profile.test.mjs`: 1 passed against the installed 0.2.3-alpha.4 app, without a version exemption. A variant whose row config omits `provider`, `model`, `enabled` and `timeoutMs` also passed, so Cordis 4.2 host config still reads missing keys as `undefined`.
+
+Previous release:
+
 # Verification — 2026-11-27 (0.1.22-diginno.1)
 
 Target: installed Mac Desktop DSH `0.2.2-rc.5` (Cordis 4.1.0). Release `0.1.22-diginno.1` merges upstream `0.1.22` (`d98ab84`) and keeps the Diginno terminal finish-error/aborted rejection in `src/engine.mjs`. Peers and `engines.dsh` pin `0.2.2-rc.5`; Cordis `~4.1.0`.

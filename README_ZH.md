@@ -9,7 +9,7 @@
 | 项目 | 版本 / 状态 |
 | --- | --- |
 | 插件 | `0.1.22-diginno.1` |
-| 支持的 DSH | **`0.2.2-rc.5`** |
+| 支持的 DSH | **`0.2.3-alpha.4`** |
 | 运行时验证平台 | macOS 上的 DSH Desktop |
 | 构建/测试所需 Node.js | 22 或更高；CI 在 Windows/Linux 上测试 Node 22/24 |
 | 许可证 | [MIT](./LICENSE) |
@@ -49,7 +49,7 @@ npm pack --ignore-scripts
 
 ### 2. 安装到 DSH
 
-1. 确认 DSH 为 **`0.2.2-rc.5`**，并已配置可用模型。
+1. 确认 DSH 为 **`0.2.3-alpha.4`**，并已配置可用模型。
 2. 打开 **插件（Plugins）**，检查是否已有 `dsh-reply-suggestions`。替换旧版前先备份，并遵循[替换/回滚说明](./MAINTENANCE.md)，不要重复安装同名包。
 3. 选择 **添加插件（Add plugin）**，输入生成的 `.tgz` 的绝对路径并启用。
 4. 按插件管理器的结果操作。仅在要求时重启，且应等待运行中的任务结束。

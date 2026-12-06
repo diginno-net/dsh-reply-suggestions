@@ -9,7 +9,7 @@ Diginno independently maintains this version based on [jabingu/dsh-reply-suggest
 | Item | Version / status |
 | --- | --- |
 | Plugin | `0.1.22-diginno.1` |
-| Supported DSH | **`0.2.2-rc.5`** |
+| Supported DSH | **`0.2.3-alpha.4`** |
 | Runtime verification platform | DSH Desktop on macOS |
 | Node.js for build/test | 22 or later; CI tests Node 22/24 on Windows/Linux |
 | License | [MIT](./LICENSE) |
@@ -49,7 +49,7 @@ This creates `dsh-reply-suggestions-0.1.22-diginno.1.tgz`. Prebuilt files are co
 
 ### 2. Install in DSH
 
-1. Confirm DSH is **`0.2.2-rc.5`** and has a working model configured.
+1. Confirm DSH is **`0.2.3-alpha.4`** and has a working model configured.
 2. Open **Plugins** and check for an existing `dsh-reply-suggestions`. Back up before replacing an old version and follow the [replacement/rollback instructions](./MAINTENANCE.md); do not install a duplicate package name.
 3. Select **Add plugin**, enter the absolute path to the generated `.tgz`, and enable it.
 4. Follow the plugin manager's result. Restart only if required, after active tasks finish.
