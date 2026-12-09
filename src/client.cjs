@@ -100,6 +100,10 @@ function GhostReply({ sessionId, useInput, useSession, useConversation, useProje
     const timer = setTimeout(() => {
       if (request.current !== job || job.started || job.controller.signal.aborted) return;
       job.started = true;
+      if (job.candidate.recovery) {
+        setSuggestion(recoveryText(job.candidate.user, globalThis.navigator?.language)); setResultKey(job.replyKey);
+        return;
+      }
       generate(job.candidate, job.controller.signal).then(text => {
         if (!job.controller.signal.aborted && request.current === job) { setSuggestion(normalizeSuggestion(text)); setResultKey(job.replyKey); }
       }).catch(error => {

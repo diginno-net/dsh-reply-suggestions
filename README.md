@@ -8,7 +8,7 @@ Diginno tự maintain bản này dựa trên [jabingu/dsh-reply-suggestions](htt
 
 | Hạng mục | Phiên bản / trạng thái |
 | --- | --- |
-| Plugin | `0.1.22-diginno.1` |
+| Plugin | `0.1.22-diginno.3` |
 | DSH được hỗ trợ | **`0.2.3-alpha.4`** |
 | Nền tảng kiểm chứng runtime | DSH Desktop trên macOS |
 | Node.js để build/test | 22 trở lên; CI kiểm tra Node 22/24 trên Windows/Linux |
@@ -19,6 +19,7 @@ Diginno tự maintain bản này dựa trên [jabingu/dsh-reply-suggestions](htt
 ## Tính năng
 
 - Gợi ý một câu hỏi tiếp nối từ câu hỏi và câu trả lời gần nhất.
+- Lượt kết thúc vì lỗi hoặc bị cắt do giới hạn token: gợi ý sẵn **Tiếp tục** (không gọi model), Enter hai lần để gửi.
 - **Enter** lần đầu chỉ điền bản nháp; **Escape** ẩn gợi ý. Giữ cách xử lý IME và tổ hợp Shift/Ctrl/Command/Alt+Enter của DSH.
 - Hoãn tạo khi ô nhập có bản nháp, tệp đính kèm, trích dẫn hoặc hàng đợi; ẩn gợi ý khi tác vụ đang chạy.
 - Dùng provider/model đã cấu hình trong DSH, không cần nhập thêm API key.

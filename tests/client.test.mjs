@@ -217,3 +217,14 @@ test('Duplicate composer instances display and accept only the latest suggestion
   assert.equal(first.key().prevented, false);
   first.unmount(); second.unmount();
 });
+
+test('A failed turn shows a fixed continue ghost without a model request and Enter fills it', async () => {
+  const ui = await mountClient();
+  ui.state.nodes = [{ kind: 'user', content: [{ type: 'text', text: 'Làm tiếp phần còn lại' }] },
+    { kind: 'assistant', seq: 2, blocks: [{ kind: 'tool-call' }] }, { kind: 'turn-error', seq: 3, message: '429', code: 'RATE_LIMIT' }];
+  ui.flush(); ui.fireTimers(); ui.flush();
+  assert.equal(ui.pending.length, 0);
+  assert.equal(ui.tree.children[0].children[0], 'Tiếp tục');
+  assert.equal(ui.key().prevented, true); ui.flush();
+  assert.equal(ui.state.input.draft, 'Tiếp tục'); ui.unmount();
+});

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { canAccept, compactContext, CONTEXT_LIMITS, descriptor, installAcceptance, normalizeSuggestion, recommendationContext, selectReply, validateInput } from '../src/common.mjs';
+import { canAccept, compactContext, CONTEXT_LIMITS, descriptor, installAcceptance, normalizeSuggestion, recommendationContext, recoveryText, selectReply, validateInput } from '../src/common.mjs';
 import { createRecommender } from '../src/engine.mjs';
 
 const input = { sessionId: 'session-a', replyId: 'answer-1', provider: 'provider', model: 'model', user: '帮我写插件', assistant: '可以先实现一个工具插件。' };
@@ -70,6 +70,20 @@ test('Reply selection reads final text and preceding user prompt, excluding reas
   assert.equal(selectReply([...nodes, { kind: 'user' }], input.sessionId), null);
   assert.equal(selectReply([{ ...nodes[1], interrupted: true }], input.sessionId), null);
   assert.equal(selectReply([{ ...nodes[1], blocks: [{ kind: 'tool-call' }] }], input.sessionId), null);
+});
+
+test('A turn ended by error or output cap offers a fixed continue suggestion without a model', () => {
+  const user = { kind: 'user', content: [{ type: 'text', text: 'Sửa giúp anh lỗi này' }] };
+  const answer = { kind: 'assistant', seq: 5, blocks: [{ kind: 'tool-call' }], requestConfig: { provider: 'p', model: 'm' } };
+  const failed = selectReply([user, answer, { kind: 'turn-error', seq: 7, message: '429', code: 'RATE_LIMIT' }], 's');
+  assert.equal(failed.recovery, 'error'); assert.equal(failed.replyId, 'turn-error:7');
+  assert.equal(recoveryText(failed.user, 'en-US'), 'Tiếp tục');
+  const capped = selectReply([user, { ...answer, blocks: [{ kind: 'text', text: 'dở' }] }, { kind: 'turn-max-tokens', seq: 9 }], 's');
+  assert.equal(capped.recovery, 'max-tokens');
+  assert.equal(selectReply([user, answer, { kind: 'turn-error', seq: 7 }, { kind: 'user' }], 's'), null);
+  assert.equal(recoveryText('帮我写插件', 'en'), '继续');
+  assert.equal(recoveryText('fix it', 'vi-VN'), 'Tiếp tục');
+  assert.equal(recoveryText('fix it', 'en-US'), 'Continue');
 });
 
 test('Malformed or oversized RPC context is rejected before model use', () => {

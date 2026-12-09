@@ -2,7 +2,7 @@
 
 ## Supported installation
 
-This checkout tracks jabingu/dsh-reply-suggestions upstream 0.1.22 (MIT). The local release is `0.1.22-diginno.2`, pinned to DSH `0.2.3-alpha.4` (Cordis `~4.2.0-alpha.3`); `0.1.22-diginno.1` was the `0.2.2-rc.5` build. Other DSH versions require their own compatibility test before changing peers. Do not grant blanket version exemptions.
+This checkout tracks jabingu/dsh-reply-suggestions upstream 0.1.22 (MIT). The local release is `0.1.22-diginno.3`, pinned to DSH `0.2.3-alpha.4` (Cordis `~4.2.0-alpha.3`); `0.1.22-diginno.1` was the `0.2.2-rc.5` build. Other DSH versions require their own compatibility test before changing peers. Do not grant blanket version exemptions.
 
 The maintenance repository is [diginno-net/dsh-reply-suggestions](https://github.com/diginno-net/dsh-reply-suggestions), a public standalone repository retaining the upstream Git history and MIT license. Its canonical branch is `main`. Upstream remains [jabingu/dsh-reply-suggestions](https://github.com/jabingu/dsh-reply-suggestions), based at commit `d98ab84e6f6bd7b61e61f2fbb013316b78b5f754`. Git remotes use `origin` for Diginno and `upstream` for jabingu. Do not push local patches to upstream without approval.
 
@@ -11,6 +11,8 @@ The production installation uses a versioned tarball, not a live source link. Ed
 ## Behavior and limits
 
 The plugin inserts one editable suggestion after an assistant answer, never sends it. Suggestions use a separate model request (latest user text up to 400 characters, assistant text up to 1,200, output up to 96 tokens). The model and credentials follow the reply/session unless configured explicitly. Normal activation may make auxiliary model requests when an idle conversation is opened.
+
+Since `0.1.22-diginno.3`, a conversation whose latest node is `turn-error` or `turn-max-tokens` gets a fixed suggestion instead of a model request: `Tiếp tục` / `继续` / `Continue`, chosen from the script of the latest user text, then `navigator.language`. It follows the same Enter-to-fill, never-send rule.
 
 The local engine rejects DSH terminal `error` and `aborted` finish chunks, does not cache their partial text, and records failed/cancelled usage. Successful behavior and keyboard handling remain upstream behavior. Existing usage data stays under `DSH_HOME/storages/dsh-reply-suggestions`; no session migration is needed.
 
